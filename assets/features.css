@@ -115,7 +115,9 @@ input[type='checkbox']{
 }
 
 #btn-delete,
-#btn-modal {
+#btn-modal,
+#btn-add,
+#btn-edit {
   width: 45px;
   height: 45px;
   font-weight: 500;
@@ -130,16 +132,35 @@ input[type='checkbox']{
   top:-0.1rem;
 }
 
-#btn-modal {
+#btn-add {
   position: fixed;
   right: 1.5rem;
   bottom: 1rem;
   color:#fff;
 }
-#btn-modal:before {
+
+#btn-add:before {
   content: '\002B';
   position:relative;
   top:-0.3rem;
+}
+
+#btn-edit {
+  position: fixed;
+  right: 4.5rem;
+  bottom: 1rem;
+  color:#fff;
+}
+
+#btn-edit:before {
+  content: '\270E';
+  position:relative;
+  top:-0.3rem;
+}
+
+#btnSaveProduct,
+#btnDeleteProduct {
+  color: #fff;
 }
 
 #cnt-modal {

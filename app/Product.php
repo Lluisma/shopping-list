@@ -95,5 +95,54 @@ class Product {
         return $stmt->execute();
     }
 
+	/**
+	 * Get a product by ID
+	 * @param integer $productId
+	 * @return array|null Product data or null if not found
+	 */
+	public function getProductById($productId) {
+		$sql = "SELECT id, name, id_category FROM product WHERE id = :id";
+		$stmt = $this->pdo->prepare($sql);
+		$stmt->bindValue(':id', $productId);
+		$stmt->execute();
+		return $stmt->fetch(\PDO::FETCH_ASSOC);
+	}
+
+	/**
+	 * Update a product
+	 * @param integer $productId
+	 * @param string $productName
+	 * @param integer $idCategory
+	 * @return bool true if success and false on failure
+	 */
+	public function updateProduct($productId, $productName, $idCategory) {
+		$sql = "UPDATE product SET name = :name, id_category = :id_category WHERE id = :id";
+		$stmt = $this->pdo->prepare($sql);
+		$stmt->bindValue(':id', $productId);
+		$stmt->bindValue(':name', $productName);
+		$stmt->bindValue(':id_category', $idCategory);
+		$result = $stmt->execute();
+		if (!$result) {
+			error_log("updateProduct failed: " . print_r($stmt->errorInfo(), true));
+		}
+		return $result;
+	}
+
+	/**
+	 * Delete a product
+	 * @param integer $productId
+	 * @return bool true if success and false on failure
+	 */
+	public function deleteProduct($productId) {
+		$sql = "DELETE FROM product WHERE id = :id";
+		$stmt = $this->pdo->prepare($sql);
+		$stmt->bindValue(':id', $productId);
+		$result = $stmt->execute();
+		if (!$result) {
+			error_log("deleteProduct failed: " . print_r($stmt->errorInfo(), true));
+		}
+		return $result;
+	}
+
 
 }

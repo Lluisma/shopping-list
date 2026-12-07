@@ -19,6 +19,8 @@
     public function connect() {
         if ($this->pdo == null) {
             $this->pdo = new \PDO("sqlite:" . Config::PATH_TO_SQLITE_FILE);
+            // Ensure autocommit is enabled
+            $this->pdo->setAttribute(\PDO::ATTR_AUTOCOMMIT, 1);
         }
         return $this->pdo;
     }

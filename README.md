@@ -27,6 +27,14 @@ A simple shopping list
 
 * *Another click returns it to pre-selected status*
 
+## Docker execution
+
+> docker build -t app-shopping-list . --no-cache
+> docker run -d --rm --name shoplist -p 8080:80 -v "$(pwd)":/var/www/html app-shopping-list
+
+(docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/app" -w /app composer:2 install)
+
+
 ## License
 
 The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
